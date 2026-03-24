@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1>Mini Messageboard</h1>
+
+    <a href="/new">Create a new message</a>
+
+    <ul>
+      <% messages.forEach((msg, index) => { %>
+        <li>
+          <strong><%= msg.user %></strong>:
+          <%= msg.text %>  
+          <em>(<%= msg.added.toLocaleString() %>)</em>
+
+          <a href="/message/<%= index %>">Open</a>
+        </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>
